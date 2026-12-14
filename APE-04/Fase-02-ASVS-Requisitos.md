@@ -9,7 +9,7 @@
 
 ## 1. Matriz corregida de cumplimiento y brechas
 
-| Capítulo / código ASVS 5.0 | Requisito evaluado | Nivel | Estado | Evidencia concreta | Brecha / acción |
+| Capítulo / Código ASVS 5.0 | Requisito evaluado | Nivel (L1/L2) | Estado (Cumple / No cumple / N/A) | Evidencia verificada en la aplicación | Brecha detectada (si No cumple) |
 |---|---|---:|---|---|---|
 | V1.2.4 | Consultas y selección de datos protegidas contra SQLi mediante parametrización/ORM | L1 | Cumple en flujo revisado | Fase 3: filtro UUID malicioso devuelve HTTP 400/`22P02`; el cliente usa filtros Supabase, no SQL concatenado | Mantener pruebas de regresión |
 | V1.1.2 | Escape/encoding de salida en el contexto del intérprete | L2 | Cumple en flujo revisado | Flutter renderiza datos con `Text`; `<script>alert(1)</script>` no se ejecuta | Revisar cualquier futura vista HTML |
@@ -34,7 +34,7 @@
 
 ## 2. Requisitos de seguridad verificables
 
-| ID | Brecha ASVS | STRIDE | Requisito verificable | Criterio de aceptación |
+| ID | Brecha ASVS 5.0 | Amenaza STRIDE (Fase 1) | Requisito de seguridad verificable (Sujeto + Control + Métrica) | Criterio de aceptación / Cómo se prueba |
 |---|---|---|---|---|
 | RS-01 | Control delegado / V6.3.1 | S | Dado el riesgo de credential stuffing, el proyecto debe documentar el rate limit administrado por Supabase Auth y conservarlo como dependencia del proveedor | Revisar la configuración del proyecto Supabase y ejecutar una prueba no destructiva de intentos repetidos; el límite debe estar documentado, sin implementarlo en Flutter |
 | RS-02 | Control delegado / V6.3.3 | S | Dado el riesgo sobre cuentas admin, la política de MFA/step-up debe mantenerse en la configuración administrada por Supabase | Verificar en el panel de Supabase la política MFA y documentar el nivel de aseguramiento; no se modifica desde este repositorio |
